@@ -36,7 +36,7 @@ Exécution :
 synthese.cmd
 ```
 
-Options disponibles : `-h` / `--help`, `-V` / `--version`, `--raw`, `--no-sudo` (accepté pour parité CLI).
+Options XXX disponibles : `-h` / `--help`, `-V` / `--version`, `--raw`, `--no-sudo` (accepté pour parité CLI).
 
 ### Caractéristiques techniques de l'ordinateur
 
