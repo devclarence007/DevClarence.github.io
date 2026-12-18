@@ -83,7 +83,7 @@
         </p>
 
         <p>
-            Durant cette première demi-journée, j'ai découvert les principaux
+            Durant cette première journée, j'ai découvert les principaux
             composants matériels d'un ordinateur ainsi que les caractéristiques
             techniques qui permettent de décrire ses performances.
         </p>
@@ -236,9 +236,82 @@
         </article>
     </section>
 
+    <!-- DETECTION SYSTEME -->
+    <section class="container" id="detecter-systeme">
+        <span class="section-label">03 · Mon ordinateur</span>
+        <h2>Vérifier les composants de mon ordinateur</h2>
+
+        <p>
+            Cette page peut détecter le système d'exploitation de l'ordinateur qui consulte le site
+            et proposer le script adapté. Pour des raisons de sécurité, un site web ne peut pas
+            lancer automatiquement un terminal ou une invite de commandes : il faut télécharger
+            le script puis l'exécuter manuellement.
+        </p>
+
+        <div class="detect-panel reveal" id="os-detector" data-detect-panel>
+            <div class="detect-head">
+                <div>
+                    <p class="detect-kicker">Détection automatique</p>
+                    <h3 id="detect-title">Système détecté : vérification…</h3>
+                    <p class="detect-summary" id="detect-summary">Le script proposé s'adaptera à votre système.</p>
+                </div>
+                <span class="pill" id="detect-pill">Détection…</span>
+            </div>
+
+            <div class="detect-grid">
+                <div class="detect-card">
+                    <h4>Informations visibles par le navigateur</h4>
+                    <p class="detect-note">Ces informations sont indicatives. Pour le modèle exact du processeur, la RAM installée, les disques et la carte graphique, utilisez le script local.</p>
+                    <dl class="detect-list" id="detect-browser-info">
+                        <div class="detect-row"><dt>Système</dt><dd id="detect-os">Détection…</dd></div>
+                        <div class="detect-row"><dt>Cœurs logiques (CPU)</dt><dd id="detect-cores">Non disponible</dd></div>
+                        <div class="detect-row"><dt>Mémoire approximative</dt><dd id="detect-memory">Non disponible</dd></div>
+                        <div class="detect-row"><dt>Stockage navigateur</dt><dd id="detect-storage">Non disponible</dd></div>
+                        <div class="detect-row"><dt>Affichage / GPU (navigateur)</dt><dd id="detect-gpu">Non disponible</dd></div>
+                    </dl>
+                </div>
+
+                <div class="detect-card">
+                    <h4>Script recommandé</h4>
+                    <p class="detect-note" id="detect-script-note">Téléchargez le script correspondant à votre système, puis exécutez-le localement.</p>
+
+                    <div class="detect-actions">
+                        <a class="button" id="detect-download" href="scripts/synthese.sh" download>
+                            Télécharger le script <span aria-hidden="true">↓</span>
+                        </a>
+                        <button class="button button-ghost" id="detect-copy" type="button" data-copy-target="detect-command">
+                            Copier la commande
+                        </button>
+                    </div>
+
+                    <div class="terminal detect-terminal">
+                        <div class="terminal-bar" aria-hidden="true">
+                            <span class="terminal-dot red"></span>
+                            <span class="terminal-dot yellow"></span>
+                            <span class="terminal-dot green"></span>
+                            <span class="terminal-title" id="detect-terminal-title">terminal</span>
+                        </div>
+                        <pre class="terminal-body"><code id="detect-command">bash scripts/synthese.sh</code></pre>
+                    </div>
+
+                    <ol class="detect-steps" id="detect-steps">
+                        <li>Téléchargez le script.</li>
+                        <li>Ouvrez un terminal.</li>
+                        <li>Exécutez la commande affichée.</li>
+                    </ol>
+
+                    <p class="detect-warning">
+                        <strong>Important :</strong> le navigateur ne peut pas lancer le script tout seul.
+                        L'exécution se fait manuellement dans le terminal (Linux/macOS) ou l'invite de commandes/PowerShell (Windows).
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- CARACTERISTIQUES -->
     <section class="container">
-        <span class="section-label">03 · Caractéristiques</span>
+        <span class="section-label">04 · Caractéristiques</span>
         <h2>Caractéristiques techniques de l'ordinateur</h2>
 
         <p>
@@ -296,11 +369,11 @@
     <!-- BILAN -->
     <section class="container">
         <div class="conclusion reveal">
-            <span class="section-label">Bilan de la demi-journée</span>
+            <span class="section-label">Bilan de la journée</span>
             <h3>Ce que j'ai appris</h3>
 
             <p>
-                Cette première demi-journée m'a permis de découvrir
+                Cette première journée m'a permis de découvrir
                 l'architecture matérielle d'un ordinateur ainsi que les premiers
                 outils utilisés par les développeurs informatiques.
                 J'ai également appris à utiliser des commandes Linux

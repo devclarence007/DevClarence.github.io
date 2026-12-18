@@ -21,9 +21,9 @@ Le rapport est publié sous forme de site statique, compatible avec GitHub Pages
 
 ## Jour 1 – Découverte de l'informatique
 
-### 1. Première demi-journée : Présentation de l'architecture d'un ordinateur
+### 1. Présentation de l'architecture d'un ordinateur
 
-Durant cette première demi-journée, j'ai découvert les principaux composants matériels d'un ordinateur ainsi que les caractéristiques techniques qui permettent de décrire ses performances.
+Durant cette première journée, j'ai découvert les principaux composants matériels d'un ordinateur ainsi que les caractéristiques techniques qui permettent de décrire ses performances.
 
 #### Découverte des commandes Linux
 
@@ -35,25 +35,29 @@ Nous avons utilisé plusieurs commandes dans le terminal Linux afin d'obtenir de
 | `free -h` | Affiche la quantité de mémoire vive (RAM) utilisée et disponible. |
 | `sudo dmidecode -t memory` | Affiche des informations détaillées sur la mémoire installée. |
 
-#### Équivalent Windows (batch)
+#### Scripts de synthèse (Windows / Linux)
 
-Un script `synthese.cmd` fournit le même rendu dans un terminal Windows (même en-tête, mêmes sections et mêmes libellés).
+Le dépôt fournit deux scripts à exécuter **localement** par l'utilisateur (le site GitHub Pages est statique et ne peut pas lancer un terminal/cmd automatiquement) :
 
-| Commande (PowerShell/CIM) | Description |
-|---|---|
-| `Get-CimInstance Win32_Processor` | Affiche les informations sur le processeur (CPU). |
-| `Get-CimInstance Win32_OperatingSystem` | Affiche la quantité de mémoire vive (RAM) totale et disponible. |
-| `Get-CimInstance Win32_PhysicalMemoryArray` / `Win32_PhysicalMemory` | Affiche des informations détaillées sur la mémoire installée. |
+- `scripts/synthese.cmd` : version Windows (batch + PowerShell/CIM) ;
+- `scripts/synthese.sh` : version Linux (Bash).
+
+| Système | Commande / script | Informations relevées |
+|---|---|---|
+| Windows | `Get-CimInstance` (PowerShell/CIM) via `scripts/synthese.cmd` | Processeur, mémoire vive, modules mémoire, disques, carte graphique, système |
+| Linux | `lscpu`, `free -h`, `dmidecode`, `lsblk`/`df` via `scripts/synthese.sh` | Processeur, mémoire vive, modules mémoire, disques, carte graphique, système |
 
 Exécution :
 
 ```bat
-synthese.cmd
+scripts\synthese.cmd
 ```
 
-Options disponibles : `-h` / `--help`, `-V` / `--version`, `--raw`, `--no-sudo` (accepté pour parité CLI).
+```bash
+scripts/synthese.sh
+```
 
-Sous Linux, l'équivalent est le script Bash `scripts/synthese.sh` (mêmes options).
+Options disponibles (les deux scripts) : `-h` / `--help`, `-V` / `--version`, `--raw`, `--no-sudo` (accepté pour parité CLI, utilisé côté Linux pour ignorer `dmidecode`).
 
 #### Caractéristiques techniques de l'ordinateur
 
@@ -71,7 +75,7 @@ Grâce à ces commandes, nous avons pu identifier les caractéristiques suivante
 
 ### 2. Découverte des outils de développement
 
-Au cours de cette demi-journée, j'ai également découvert plusieurs outils utilisés dans le domaine du développement informatique.
+Au cours de cette journée, j'ai également découvert plusieurs outils utilisés dans le domaine du développement informatique.
 
 #### Visual Studio Code (VS Code)
 
@@ -85,7 +89,7 @@ Découverte de **Visual Studio Code**, un environnement de développement permet
 
 Découverte de **GitHub**, une plateforme permettant d'héberger des projets informatiques et de travailler avec Git pour gérer les différentes versions du code.
 
-Cette première demi-journée m'a permis de découvrir l'architecture matérielle d'un ordinateur ainsi que les premiers outils utilisés par les développeurs informatiques.
+Cette première journée m'a permis de découvrir l'architecture matérielle d'un ordinateur ainsi que les premiers outils utilisés par les développeurs informatiques.
 
 ## Jour 2 – Développement web et découverte de l'IA
 
@@ -124,10 +128,10 @@ Ces caractéristiques proviennent du catalogue [`models.dev`](https://models.dev
 - **JavaScript** – interactions du site.
 - **OpenCode** – agent de développement assisté par IA.
 
-## Scripts Bash
+## Scripts
 
 ```bash
-# Synthèse matérielle de la machine
+# Synthèse matérielle (Linux)
 scripts/synthese.sh
 
 # Options : -h / --help, -V / --version, --raw, --no-sudo
@@ -137,4 +141,9 @@ scripts/synthese.sh --no-sudo
 scripts/verifier-site.sh
 ```
 
-Les scripts doivent rester exécutables (`chmod +x scripts/*.sh`). Ils ne sont pas exécutés par GitHub Pages : le site publié n'est composé que de fichiers statiques.
+```bat
+:: Synthèse matérielle (Windows)
+scripts\synthese.cmd
+```
+
+Les scripts doivent rester exécutables côté Linux (`chmod +x scripts/*.sh`). Ils ne sont pas exécutés par GitHub Pages : le site publié n'est composé que de fichiers statiques ; l'utilisateur doit les lancer manuellement.

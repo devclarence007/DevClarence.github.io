@@ -1546,6 +1546,96 @@ tbody tr:hover {
     to { background-position: -200% 0; }
 }
 
+
+/* ---------- Détection système / synthèse locale ---------- */
+
+.detect-panel {
+    margin-top: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow-soft);
+}
+
+.detect-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    align-items: flex-start;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.detect-kicker {
+    margin: 0 0 8px;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.detect-head h3 { margin-bottom: 6px; }
+.detect-summary { margin: 0; }
+
+.detect-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 18px;
+}
+
+.detect-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.detect-card h4 { margin-bottom: 10px; }
+.detect-note { font-size: 14px; margin-bottom: 14px; }
+
+.detect-list { margin: 0; }
+.detect-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-soft);
+    font-size: 14px;
+}
+.detect-row:last-child { border-bottom: none; padding-bottom: 0; }
+.detect-row dt { color: var(--text-muted); }
+.detect-row dd { margin: 0; color: var(--text); font-weight: 600; text-align: right; }
+
+.detect-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 14px 0;
+}
+
+.detect-terminal { margin: 0 0 14px; }
+.detect-terminal .terminal-body { min-height: 0; }
+
+.detect-steps {
+    margin: 0 0 14px 18px;
+    color: var(--text-muted);
+    font-size: 14px;
+}
+.detect-steps li { margin-bottom: 6px; }
+
+.detect-warning {
+    margin: 0;
+    font-size: 13px;
+    color: var(--text-muted);
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--accent-soft);
+}
+.detect-warning strong { color: var(--text); }
 /* ---------- 15. Responsive ---------- */
 
 @media (max-width: 960px) {
