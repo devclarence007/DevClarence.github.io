@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Technologies découvertes – Linux, HTML, CSS, OpenCode | Stage EAE</title>
+<meta name="description" content="Les technologies découvertes ou utilisées pendant le stage de 3ème à l'EAE : Linux, Bash, Visual Studio Code, GitHub, HTML5, CSS3, JavaScript et OpenCode.">
+<meta property="og:title" content="Technologies découvertes pendant le stage">
+<meta property="og:description" content="Linux, Bash, VS Code, GitHub, HTML5, CSS3, JavaScript et OpenCode : rôle de chaque technologie.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fr_FR">
+<meta name="theme-color" content="#080D18" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F4F8FC" media="(prefers-color-scheme: light)">
+
+<script src="theme-init.js"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="Untitled.png">
+</head>
+
+<body>
+
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+
+<div class="progress-track" aria-hidden="true">
+    <span class="progress-bar" id="progress"></span>
+</div>
+
+<header class="site-header">
+    <nav class="nav" aria-label="Navigation principale">
+        <a class="logo" href="index.html">STAGE<span>.EAE</span></a>
+
+        <div class="nav-links" id="nav-links">
+            <a href="index.html">Accueil</a>
+            <a href="jour1.html">Jour 1</a>
+            <a href="jour2.html">Jour 2</a>
+            <a href="technologies.html" class="active" aria-current="page">Technologies</a>
+            <a href="bilan.html">Bilan</a>
+        </div>
+
+        <div class="nav-actions">
+            <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Passer au thème clair" title="Passer au thème clair">
+                <span class="icon-sun" aria-hidden="true">☀️</span>
+                <span class="icon-moon" aria-hidden="true">🌙</span>
+            </button>
+
+            <button class="burger" id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-links">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+</header>
+
+<main id="contenu">
+
+    <section class="page-hero" aria-labelledby="titre-page">
+        <div class="container">
+            <nav class="breadcrumb" aria-label="Fil d'Ariane">
+                <a href="index.html">Accueil</a>
+                <span aria-hidden="true">/</span>
+                <span>Technologies</span>
+            </nav>
+            <span class="section-label">Boîte à outils</span>
+            <h1 id="titre-page">Technologies découvertes</h1>
+            <p>
+                Les outils, langages et systèmes rencontrés ou utilisés
+                pendant les deux jours de stage.
+            </p>
+        </div>
+    </section>
+
+    <section class="container">
+        <span class="section-label">Vue d'ensemble</span>
+        <h2>Un stage tourné vers le développement</h2>
+
+        <p>
+            Le stage a permis de relier plusieurs domaines : le matériel informatique,
+            le système Linux, les outils des développeurs et l'intelligence artificielle
+            appliquée à l'écriture de code.
+        </p>
+
+        <div class="tech-grid">
+            <article class="tech-card reveal">
+                <span class="tech-chip">linux</span>
+                <h3>Linux</h3>
+                <p>Système d'exploitation utilisé dans le terminal pour interroger le matériel de l'ordinateur.</p>
+                <span class="tech-use">utilisé pour : lscpu · free · dmidecode</span>
+            </article>
+
+            <article class="tech-card reveal" data-delay=".05s">
+                <span class="tech-chip">bash</span>
+                <h3>Bash</h3>
+                <p>Shell du terminal et langage de script pour automatiser des commandes.</p>
+                <span class="tech-use">utilisé pour : scripts/synthese.sh</span>
+            </article>
+
+            <article class="tech-card reveal" data-delay=".1s">
+                <span class="tech-chip">vscode</span>
+                <h3>Visual Studio Code</h3>
+                <p>Éditeur de code pour écrire, organiser et prévisualiser le projet.</p>
+                <span class="tech-use">utilisé pour : édition du site</span>
+            </article>
+
+            <article class="tech-card reveal" data-delay=".15s">
+                <span class="tech-chip">github</span>
+                <h3>GitHub</h3>
+                <p>Plateforme d'hébergement de projets Git et de publication avec GitHub Pages.</p>
+                <span class="tech-use">utilisé pour : versions & hébergement</span>
+            </article>
+
+            <article class="tech-card reveal" data-delay=".2s">
+                <span class="tech-chip">html5</span>
+                <h3>HTML5</h3>
+                <p>Structure du contenu, sections sémantiques et accessibilité des pages.</p>
+                <span class="tech-use">utilisé pour : structure des 5 pages</span>
+            </article>
+
+            <article class="tech-card reveal" data-delay=".25s">
+                <span class="tech-chip">css3</span>
+                <h3>CSS3</h3>
+                <p>Identité visuelle : Grid, Flexbox, variables, media queries et transitions.</p>
+                <span class="tech-use">utilisé pour : style.css</span>
+            </article>
+
+            <article class="tech-card reveal" data-delay=".3s">
+                <span class="tech-chip">javascript</span>
+                <h3>JavaScript</h3>
+                <p>Interactions du site : menu, thème, copie des commandes et animations.</p>
+                <span class="tech-use">utilisé pour : main.js</span>
+            </article>
+
+            <article class="tech-card reveal" data-delay=".35s">
+                <span class="tech-chip">opencode</span>
+                <h3>OpenCode</h3>
+                <p>Agent de développement assisté par intelligence artificielle, organisé autour d'agents et de modèles.</p>
+                <span class="tech-use">utilisé pour : assistance au développement</span>
+            </article>
+        </div>
+
+        <div class="note">
+            <span class="note-icon" aria-hidden="true">//</span>
+            <p>
+                <strong>Bon à savoir :</strong> GitHub Pages ne sert que des fichiers statiques.
+                Les scripts Bash présents dans le dépôt sont des outils fournis avec le projet,
+                ils ne s'exécutent pas lorsque le site est consulté en ligne.
+            </p>
+        </div>
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <p class="footer-brand">STAGE<span>.EAE</span></p>
+    <p>Rapport de stage de 3ème · EAE</p>
+    <p>Découverte du monde de l'informatique</p>
+
+    <nav class="footer-links" aria-label="Navigation de pied de page">
+        <a href="index.html">Accueil</a>
+        <a href="jour1.html">Jour 1</a>
+        <a href="jour2.html">Jour 2</a>
+        <a href="technologies.html">Technologies</a>
+        <a href="bilan.html">Bilan</a>
+    </nav>
+</footer>
+
+<button class="back-to-top" id="back-to-top" type="button" aria-label="Retour en haut" title="Retour en haut">↑</button>
+
+<script src="main.js" defer></script>
+
+</body>
+</html>

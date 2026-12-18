@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jour 1 – Architecture d'un ordinateur et commandes Linux | Stage EAE</title>
+<meta name="description" content="Première journée de stage à l'EAE : architecture d'un ordinateur, processeur Intel Core i7-9750H, mémoire vive de 16 Go et découverte des commandes Linux lscpu, free -h et dmidecode.">
+<meta property="og:title" content="Jour 1 – Architecture d'un ordinateur et commandes Linux">
+<meta property="og:description" content="Découverte du matériel informatique et des commandes système sous Linux pendant le stage de 3ème à l'EAE.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fr_FR">
+<meta name="theme-color" content="#080D18" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F4F8FC" media="(prefers-color-scheme: light)">
+
+<script src="theme-init.js"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="Untitled.png">
+</head>
+
+<body>
+
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+
+<div class="progress-track" aria-hidden="true">
+    <span class="progress-bar" id="progress"></span>
+</div>
+
+<header class="site-header">
+    <nav class="nav" aria-label="Navigation principale">
+        <a class="logo" href="index.html">STAGE<span>.EAE</span></a>
+
+        <div class="nav-links" id="nav-links">
+            <a href="index.html">Accueil</a>
+            <a href="jour1.html" class="active" aria-current="page">Jour 1</a>
+            <a href="jour2.html">Jour 2</a>
+            <a href="technologies.html">Technologies</a>
+            <a href="bilan.html">Bilan</a>
+        </div>
+
+        <div class="nav-actions">
+            <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Passer au thème clair" title="Passer au thème clair">
+                <span class="icon-sun" aria-hidden="true">☀️</span>
+                <span class="icon-moon" aria-hidden="true">🌙</span>
+            </button>
+
+            <button class="burger" id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-links">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+</header>
+
+<main id="contenu">
+
+    <section class="page-hero" aria-labelledby="titre-page">
+        <div class="container">
+            <nav class="breadcrumb" aria-label="Fil d'Ariane">
+                <a href="index.html">Accueil</a>
+                <span aria-hidden="true">/</span>
+                <span>Jour 1</span>
+            </nav>
+            <span class="section-label">Première journée</span>
+            <h1 id="titre-page">Découverte de l'informatique</h1>
+            <p>
+                Architecture d'un ordinateur, caractéristiques matérielles
+                et premières commandes dans un terminal Linux.
+            </p>
+        </div>
+    </section>
+
+    <!-- ARCHITECTURE -->
+    <section class="container">
+        <span class="section-label">01 · Matériel</span>
+        <h2>Architecture d'un ordinateur</h2>
+
+        <p>
+            Cette première journée était consacrée à la découverte
+            de l'architecture d'un ordinateur et des outils informatiques.
+        </p>
+
+        <p>
+            Durant cette première demi-journée, j'ai découvert les principaux
+            composants matériels d'un ordinateur ainsi que les caractéristiques
+            techniques qui permettent de décrire ses performances.
+        </p>
+
+        <div class="note">
+            <span class="note-icon" aria-hidden="true">//</span>
+            <p>
+                <strong>Repère :</strong> le processeur (CPU) exécute les instructions,
+                tandis que la mémoire vive (RAM) stocke temporairement les données
+                utilisées par les programmes en cours d'exécution.
+            </p>
+        </div>
+    </section>
+
+    <!-- COMMANDES LINUX -->
+    <section class="container">
+        <span class="section-label">02 · Terminal</span>
+        <h2>Découverte des commandes Linux</h2>
+
+        <p>
+            Nous avons utilisé plusieurs commandes dans le terminal Linux
+            afin d'obtenir des informations sur l'ordinateur :
+        </p>
+
+        <!-- lscpu -->
+        <article class="cmd-block reveal" id="commande-lscpu">
+            <div class="cmd-head">
+                <h3><code>lscpu</code></h3>
+                <span class="pill">Processeur</span>
+            </div>
+
+            <p class="cmd-desc">Affiche les informations sur le processeur (CPU).</p>
+
+            <div class="cmd-facts">
+                <div class="cmd-fact">
+                    <h4>Utilité</h4>
+                    <p>Identifier le modèle du processeur, le nombre de cœurs et de threads, l'architecture et la fréquence.</p>
+                </div>
+                <div class="cmd-fact">
+                    <h4>Fonctionnement</h4>
+                    <p>La commande lit les informations du processeur dans <code>/proc/cpuinfo</code> et <code>/sys/devices/system/cpu</code>, puis les résume dans le terminal.</p>
+                </div>
+            </div>
+
+            <div class="terminal">
+                <div class="terminal-bar" aria-hidden="true">
+                    <span class="terminal-dot red"></span>
+                    <span class="terminal-dot yellow"></span>
+                    <span class="terminal-dot green"></span>
+                    <span class="terminal-title">bash</span>
+                    <button class="copy-btn" type="button" data-copy="lscpu" aria-label="Copier la commande lscpu" title="Copier">⧉</button>
+                </div>
+                <pre class="terminal-body"><code><span class="t-prompt">$</span> <span class="t-cmd">lscpu</span></code></pre>
+                <details class="terminal-details">
+                    <summary>Voir un exemple de sortie (indicatif)</summary>
+                    <pre class="terminal-body"><code><span class="t-comment"># Exemple indicatif : les valeurs dépendent de la machine.</span>
+<span class="t-key">Architecture:</span>            <span class="t-val">x86_64</span>
+<span class="t-key">CPU(s):</span>                  <span class="t-num">12</span>
+<span class="t-key">Thread(s) per core:</span>     <span class="t-num">2</span>
+<span class="t-key">Core(s) per socket:</span>     <span class="t-num">6</span>
+<span class="t-key">Socket(s):</span>               <span class="t-num">1</span>
+<span class="t-key">Model name:</span>             <span class="t-val">Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz</span>
+<span class="t-key">Virtualization:</span>         <span class="t-val">VT-x</span></code></pre>
+                </details>
+            </div>
+        </article>
+
+        <!-- free -h -->
+        <article class="cmd-block reveal" id="commande-free">
+            <div class="cmd-head">
+                <h3><code>free -h</code></h3>
+                <span class="pill">Mémoire vive</span>
+            </div>
+
+            <p class="cmd-desc">Affiche la quantité de mémoire vive (RAM) utilisée et disponible.</p>
+
+            <div class="cmd-facts">
+                <div class="cmd-fact">
+                    <h4>Utilité</h4>
+                    <p>Connaître la mémoire installée, utilisée, libre et réellement disponible pour les programmes.</p>
+                </div>
+                <div class="cmd-fact">
+                    <h4>Fonctionnement</h4>
+                    <p>La commande lit <code>/proc/meminfo</code>. L'option <code>-h</code> (<em>human-readable</em>) affiche des unités lisibles (Gi, Mi) au lieu de kilo-octets.</p>
+                </div>
+            </div>
+
+            <div class="terminal">
+                <div class="terminal-bar" aria-hidden="true">
+                    <span class="terminal-dot red"></span>
+                    <span class="terminal-dot yellow"></span>
+                    <span class="terminal-dot green"></span>
+                    <span class="terminal-title">bash</span>
+                    <button class="copy-btn" type="button" data-copy="free -h" aria-label="Copier la commande free -h" title="Copier">⧉</button>
+                </div>
+                <pre class="terminal-body"><code><span class="t-prompt">$</span> <span class="t-cmd">free -h</span></code></pre>
+                <details class="terminal-details">
+                    <summary>Voir un exemple de sortie (indicatif)</summary>
+                    <pre class="terminal-body"><code><span class="t-comment"># Exemple indicatif : total peut être inférieur à la capacité</span>
+<span class="t-comment"># installée (16 Go), une partie étant réservée au matériel.</span>
+<span class="t-key">               total        used        free      shared  buff/cache   available</span>
+<span class="t-key">Mem:</span>            <span class="t-num">15Gi</span>       <span class="t-num">4,1Gi</span>       <span class="t-num">6,2Gi</span>       <span class="t-num">301Mi</span>       <span class="t-num">5,2Gi</span>        <span class="t-num">10Gi</span>
+<span class="t-key">Swap:</span>           <span class="t-num">2,0Gi</span>          <span class="t-num">0B</span>       <span class="t-num">2,0Gi</span></code></pre>
+                </details>
+            </div>
+        </article>
+
+        <!-- dmidecode -->
+        <article class="cmd-block reveal" id="commande-dmidecode">
+            <div class="cmd-head">
+                <h3><code>sudo dmidecode -t memory</code></h3>
+                <span class="pill">Modules mémoire</span>
+            </div>
+
+            <p class="cmd-desc">Affiche des informations détaillées sur la mémoire installée.</p>
+
+            <div class="cmd-facts">
+                <div class="cmd-fact">
+                    <h4>Utilité</h4>
+                    <p>Afficher les détails des modules de mémoire : taille, type, fréquence et emplacement.</p>
+                </div>
+                <div class="cmd-fact">
+                    <h4>Fonctionnement</h4>
+                    <p><code>dmidecode</code> lit les tables SMBIOS/DMI fournies par le BIOS. L'option <code>-t memory</code> filtre les informations sur la mémoire. La lecture nécessitant les droits d'administrateur, la commande est précédée de <code>sudo</code>.</p>
+                </div>
+            </div>
+
+            <div class="terminal">
+                <div class="terminal-bar" aria-hidden="true">
+                    <span class="terminal-dot red"></span>
+                    <span class="terminal-dot yellow"></span>
+                    <span class="terminal-dot green"></span>
+                    <span class="terminal-title">bash</span>
+                    <button class="copy-btn" type="button" data-copy="sudo dmidecode -t memory" aria-label="Copier la commande sudo dmidecode -t memory" title="Copier">⧉</button>
+                </div>
+                <pre class="terminal-body"><code><span class="t-prompt">$</span> <span class="t-cmd">sudo dmidecode -t memory</span></code></pre>
+                <details class="terminal-details">
+                    <summary>Voir un exemple de sortie (indicatif)</summary>
+                    <pre class="terminal-body"><code><span class="t-comment"># Exemple indicatif : chaque module mémoire est listé séparément.</span>
+<span class="t-comment"># La capacité totale est la somme des modules installés.</span>
+<span class="t-key">Handle 0x000F, DMI type 17, 40 bytes</span>
+<span class="t-val">Memory Device</span>
+<span class="t-val">        Total Width:</span> <span class="t-num">64 bits</span>
+<span class="t-val">        Size:</span> <span class="t-num">8 GB</span>
+<span class="t-val">        Form Factor:</span> <span class="t-num">SODIMM</span>
+<span class="t-val">        Type:</span> <span class="t-num">DDR4</span>
+<span class="t-val">        Speed:</span> <span class="t-num">2666 MT/s</span></code></pre>
+                </details>
+            </div>
+        </article>
+    </section>
+
+    <!-- CARACTERISTIQUES -->
+    <section class="container">
+        <span class="section-label">03 · Caractéristiques</span>
+        <h2>Caractéristiques techniques de l'ordinateur</h2>
+
+        <p>
+            Grâce à ces commandes, nous avons pu identifier
+            les caractéristiques suivantes :
+        </p>
+
+        <div class="cards reveal">
+
+            <div class="card tilt">
+                <div class="card-icon" aria-hidden="true">⚙️</div>
+                <h3>Processeur (CPU)</h3>
+                <p>Intel Core i7-9750H</p>
+
+                <div class="specs">
+                    <div class="spec">
+                        <small>Génération</small>
+                        <strong data-counter="9" data-suffix="ème">9ème</strong>
+                    </div>
+                    <div class="spec">
+                        <small>Architecture</small>
+                        <strong data-counter="64" data-suffix=" bits">64 bits</strong>
+                    </div>
+                    <div class="spec">
+                        <small>Cœurs physiques</small>
+                        <strong data-counter="6">6</strong>
+                    </div>
+                    <div class="spec">
+                        <small>Threads</small>
+                        <strong data-counter="12">12</strong>
+                    </div>
+                    <div class="spec">
+                        <small>Fréquence moyenne</small>
+                        <strong data-counter="2.6" data-decimals="2" data-suffix=" GHz">2,60 GHz</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card tilt">
+                <div class="card-icon" aria-hidden="true">🧠</div>
+                <h3>Mémoire vive (RAM)</h3>
+                <p>Capacité de mémoire installée</p>
+
+                <div class="specs">
+                    <div class="spec">
+                        <small>Capacité totale</small>
+                        <strong data-counter="16" data-suffix=" Go">16 Go</strong>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- BILAN -->
+    <section class="container">
+        <div class="conclusion reveal">
+            <span class="section-label">Bilan de la demi-journée</span>
+            <h3>Ce que j'ai appris</h3>
+
+            <p>
+                Cette première demi-journée m'a permis de découvrir
+                l'architecture matérielle d'un ordinateur ainsi que les premiers
+                outils utilisés par les développeurs informatiques.
+                J'ai également appris à utiliser des commandes Linux
+                pour obtenir des informations techniques sur une machine.
+            </p>
+        </div>
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <p class="footer-brand">STAGE<span>.EAE</span></p>
+    <p>Rapport de stage de 3ème · EAE</p>
+    <p>Découverte du monde de l'informatique</p>
+
+    <nav class="footer-links" aria-label="Navigation de pied de page">
+        <a href="index.html">Accueil</a>
+        <a href="jour1.html">Jour 1</a>
+        <a href="jour2.html">Jour 2</a>
+        <a href="technologies.html">Technologies</a>
+        <a href="bilan.html">Bilan</a>
+    </nav>
+</footer>
+
+<button class="back-to-top" id="back-to-top" type="button" aria-label="Retour en haut" title="Retour en haut">↑</button>
+
+<script src="main.js" defer></script>
+
+</body>
+</html>

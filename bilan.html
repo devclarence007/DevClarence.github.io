@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bilan du stage – Compétences acquises | Stage EAE</title>
+<meta name="description" content="Bilan du stage de 3ème à l'EAE : matériel informatique, terminal Linux, développement web, outils de développement et découverte du développement assisté par IA.">
+<meta property="og:title" content="Bilan du stage de 3ème à l'EAE">
+<meta property="og:description" content="Compétences et découvertes : matériel, Linux, développement web, outils et IA appliquée à la programmation.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fr_FR">
+<meta name="theme-color" content="#080D18" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F4F8FC" media="(prefers-color-scheme: light)">
+
+<script src="theme-init.js"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="Untitled.png">
+</head>
+
+<body>
+
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+
+<div class="progress-track" aria-hidden="true">
+    <span class="progress-bar" id="progress"></span>
+</div>
+
+<header class="site-header">
+    <nav class="nav" aria-label="Navigation principale">
+        <a class="logo" href="index.html">STAGE<span>.EAE</span></a>
+
+        <div class="nav-links" id="nav-links">
+            <a href="index.html">Accueil</a>
+            <a href="jour1.html">Jour 1</a>
+            <a href="jour2.html">Jour 2</a>
+            <a href="technologies.html">Technologies</a>
+            <a href="bilan.html" class="active" aria-current="page">Bilan</a>
+        </div>
+
+        <div class="nav-actions">
+            <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Passer au thème clair" title="Passer au thème clair">
+                <span class="icon-sun" aria-hidden="true">☀️</span>
+                <span class="icon-moon" aria-hidden="true">🌙</span>
+            </button>
+
+            <button class="burger" id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-links">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+</header>
+
+<main id="contenu">
+
+    <section class="page-hero" aria-labelledby="titre-page">
+        <div class="container">
+            <nav class="breadcrumb" aria-label="Fil d'Ariane">
+                <a href="index.html">Accueil</a>
+                <span aria-hidden="true">/</span>
+                <span>Bilan</span>
+            </nav>
+            <span class="section-label">Synthèse</span>
+            <h1 id="titre-page">Bilan du stage</h1>
+            <p>
+                Les connaissances et compétences découvertes pendant
+                les deux journées à l'EAE.
+            </p>
+        </div>
+    </section>
+
+    <section class="container">
+        <span class="section-label">Compétences</span>
+        <h2>Ce que le stage a permis de découvrir</h2>
+
+        <p>
+            Ce bilan reprend uniquement les activités et connaissances
+            décrites dans les pages précédentes de ce rapport.
+        </p>
+
+        <div class="cards">
+            <article class="card reveal">
+                <span class="toc-num">01</span>
+                <h3>Matériel informatique</h3>
+                <p>Comprendre le rôle du processeur et de la mémoire vive, et lire leurs caractéristiques techniques.</p>
+            </article>
+
+            <article class="card reveal" data-delay=".05s">
+                <span class="toc-num">02</span>
+                <h3>Terminal Linux</h3>
+                <p>Utiliser des commandes système (<code>lscpu</code>, <code>free -h</code>, <code>dmidecode</code>) et interpréter leurs sorties.</p>
+            </article>
+
+            <article class="card reveal" data-delay=".1s">
+                <span class="toc-num">03</span>
+                <h3>Développement web</h3>
+                <p>Structurer des pages en HTML5, les mettre en forme en CSS3 et ajouter des interactions en JavaScript.</p>
+            </article>
+
+            <article class="card reveal" data-delay=".15s">
+                <span class="toc-num">04</span>
+                <h3>Outils de développement</h3>
+                <p>Éditer un projet dans Visual Studio Code et gérer ses versions avec Git et GitHub.</p>
+            </article>
+
+            <article class="card reveal" data-delay=".2s">
+                <span class="toc-num">05</span>
+                <h3>IA appliquée au code</h3>
+                <p>Découvrir OpenCode et comprendre la différence entre un modèle d'IA, un agent et un sous-agent.</p>
+            </article>
+
+            <article class="card reveal" data-delay=".25s">
+                <span class="toc-num">06</span>
+                <h3>Travail avec plusieurs agents</h3>
+                <p>Identifier l'intérêt de rôles séparés, de contextes distincts et de permissions limitées, ainsi que leurs limites.</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="container">
+        <span class="section-label">Résumé</span>
+        <h2>Deux journées, deux étapes</h2>
+
+        <div class="flow">
+            <div class="flow-step">
+                <span class="flow-index">JOUR 1</span>
+                <h3>Le matériel et le système</h3>
+                <p>Architecture de l'ordinateur, CPU, RAM, terminal Linux et commandes d'inspection.</p>
+            </div>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <div class="flow-step">
+                <span class="flow-index">JOUR 2</span>
+                <h3>Le développement et l'IA</h3>
+                <p>Poursuite du site web, Visual Studio Code, OpenCode, modèles et agents d'intelligence artificielle.</p>
+            </div>
+        </div>
+
+        <div class="conclusion reveal">
+            <span class="section-label">Conclusion</span>
+            <h3>Un stage entre matériel, code et intelligence artificielle</h3>
+
+            <p>
+                Ce stage de découverte a couvert une chaîne complète :
+                comprendre le matériel d'un ordinateur, interroger son système
+                avec Linux, écrire un site web, le versionner et le publier,
+                puis utiliser des agents d'IA pour assister son développement.
+                Chaque étape a permis de mieux comprendre comment les différents
+                outils d'un développeur s'articulent entre eux.
+            </p>
+        </div>
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <p class="footer-brand">STAGE<span>.EAE</span></p>
+    <p>Rapport de stage de 3ème · EAE</p>
+    <p>Découverte du monde de l'informatique</p>
+
+    <nav class="footer-links" aria-label="Navigation de pied de page">
+        <a href="index.html">Accueil</a>
+        <a href="jour1.html">Jour 1</a>
+        <a href="jour2.html">Jour 2</a>
+        <a href="technologies.html">Technologies</a>
+        <a href="bilan.html">Bilan</a>
+    </nav>
+</footer>
+
+<button class="back-to-top" id="back-to-top" type="button" aria-label="Retour en haut" title="Retour en haut">↑</button>
+
+<script src="main.js" defer></script>
+
+</body>
+</html>

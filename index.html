@@ -3,295 +3,168 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mon stage à l'EAE</title>
-<meta name="description" content="Rapport de stage de 3ème à l'EAE : découverte de l'architecture d'un ordinateur, des commandes Linux et des outils de développement.">
-<meta property="og:title" content="Mon stage à l'EAE">
-<meta property="og:description" content="Deux jours d'immersion dans le monde de l'informatique : matériel, Linux et outils de développement.">
+<title>Stage de 3ème à l'EAE – Rapport de découverte de l'informatique</title>
+<meta name="description" content="Rapport de stage de 3ème à l'EAE : architecture d'un ordinateur, commandes Linux, développement web et découverte du développement assisté par intelligence artificielle avec OpenCode.">
+<meta property="og:title" content="Stage de 3ème à l'EAE – Rapport de découverte de l'informatique">
+<meta property="og:description" content="Deux jours d'immersion dans l'informatique : matériel, Linux, développement web et agents d'IA.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
+<meta name="theme-color" content="#080D18" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F4F8FC" media="(prefers-color-scheme: light)">
 
-<!-- Applique le thème choisi avant le rendu pour éviter un flash de couleur -->
-<script>
-    (function () {
-        try {
-            var stored = localStorage.getItem('theme');
-            var prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
-            document.documentElement.setAttribute('data-theme', stored || (prefersLight ? 'light' : 'dark'));
-        } catch (error) { /* thème sombre par défaut */ }
-    })();
-</script>
+<!-- Applique le thème enregistré avant le premier rendu -->
+<script src="theme-init.js"></script>
 
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" type="image/png" href="Untitled.png">
 </head>
 
 <body>
 
-<!-- Barre de progression de lecture -->
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+
 <div class="progress-track" aria-hidden="true">
     <span class="progress-bar" id="progress"></span>
 </div>
 
 <!-- NAVIGATION -->
-<nav>
-    <a class="logo" href="#">STAGE<span>.EAE</span></a>
+<header class="site-header">
+    <nav class="nav" aria-label="Navigation principale">
+        <a class="logo" href="index.html">STAGE<span>.EAE</span></a>
 
-    <div class="nav-links" id="nav-links">
-        <a href="#presentation">Présentation</a>
-        <a href="#jour1">Jour 1</a>
-        <a href="#outils">Outils</a>
-    </div>
+        <div class="nav-links" id="nav-links">
+            <a href="index.html" class="active" aria-current="page">Accueil</a>
+            <a href="jour1.html">Jour 1</a>
+            <a href="jour2.html">Jour 2</a>
+            <a href="technologies.html">Technologies</a>
+            <a href="bilan.html">Bilan</a>
+        </div>
 
-    <div class="nav-actions">
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Passer au thème clair" title="Passer au thème clair">
-            <span class="icon-sun" aria-hidden="true">☀️</span>
-            <span class="icon-moon" aria-hidden="true">🌙</span>
-        </button>
+        <div class="nav-actions">
+            <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Passer au thème clair" title="Passer au thème clair">
+                <span class="icon-sun" aria-hidden="true">☀️</span>
+                <span class="icon-moon" aria-hidden="true">🌙</span>
+            </button>
 
-        <button class="burger" id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-links">
-            <span></span><span></span><span></span>
-        </button>
-    </div>
-</nav>
-
-<!-- ACCUEIL -->
-<header class="hero">
-    <div class="hero-bg" aria-hidden="true">
-        <div class="hero-grid"></div>
-        <div class="glow glow-1"></div>
-        <div class="glow glow-2"></div>
-    </div>
-
-    <div class="hero-content">
-        <span class="tag"><span class="dot"></span>Rapport de stage · 3ème</span>
-
-        <h1>Mon stage de découverte <span>à l'EAE</span></h1>
-
-        <p>
-            Deux jours d'immersion dans le monde de l'informatique,
-            à la découverte du matériel, des systèmes Linux
-            et des outils utilisés par les développeurs.
-        </p>
-
-        <a href="#presentation" class="hero-button">
-            Découvrir mon expérience <span class="arrow" aria-hidden="true">↓</span>
-        </a>
-    </div>
-
-    <a href="#presentation" class="scroll-indicator" aria-label="Défiler vers le contenu"></a>
+            <button class="burger" id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-links">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
 </header>
 
-<!-- PRESENTATION -->
-<section class="container" id="presentation">
-    <span class="section-label reveal">Introduction</span>
-    <h2 class="reveal" data-delay=".05s">Présentation du stage</h2>
+<main id="contenu">
 
-    <p class="reveal" data-delay=".1s">
-        Ce dépôt a pour objectif de présenter les activités réalisées
-        et les connaissances acquises durant mes deux jours de stage à l'EAE.
-        Cette expérience m'a permis de découvrir différents aspects
-        du domaine informatique et de mieux comprendre le fonctionnement
-        des outils utilisés au quotidien par les professionnels.
-    </p>
-</section>
-
-<hr>
-
-<!-- JOUR 1 -->
-<section class="container" id="jour1">
-
-    <span class="section-label reveal">Première journée</span>
-    <h2 class="reveal" data-delay=".05s">Jour 1 – Découverte de l'informatique</h2>
-
-    <p class="reveal" data-delay=".1s">
-        Cette première journée était consacrée à la découverte
-        de l'architecture d'un ordinateur et des outils informatiques.
-    </p>
-
-    <h2 class="reveal">01. Architecture d'un ordinateur</h2>
-
-    <p class="reveal">
-        Durant cette première demi-journée, j'ai découvert les principaux
-        composants matériels d'un ordinateur ainsi que les caractéristiques
-        techniques qui permettent de décrire ses performances.
-    </p>
-
-    <h3 class="reveal">Découverte des commandes Linux</h3>
-
-    <p class="reveal">
-        Nous avons utilisé plusieurs commandes dans le terminal Linux
-        afin d'obtenir des informations sur l'ordinateur :
-    </p>
-
-    <div class="terminal reveal">
-        <div class="terminal-bar" aria-hidden="true">
-            <span class="terminal-dot red"></span>
-            <span class="terminal-dot yellow"></span>
-            <span class="terminal-dot green"></span>
-            <span class="terminal-title">terminal — bash</span>
+    <!-- ACCUEIL -->
+    <section class="hero" aria-labelledby="titre-accueil">
+        <div class="hero-bg" aria-hidden="true">
+            <div class="hero-grid"></div>
+            <div class="glow glow-1"></div>
+            <div class="glow glow-2"></div>
         </div>
 
-        <div class="table-wrapper">
-            <table>
-                <thead>
-                    <tr>
-                        <th scope="col">COMMANDE</th>
-                        <th scope="col">DESCRIPTION</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>
-                            <span class="command">
-                                <code>lscpu</code>
-                                <button class="copy-btn" type="button" data-copy="lscpu" aria-label="Copier la commande lscpu" title="Copier">⧉</button>
-                            </span>
-                        </td>
-                        <td>Affiche les informations sur le processeur (CPU).</td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <span class="command">
-                                <code>free -h</code>
-                                <button class="copy-btn" type="button" data-copy="free -h" aria-label="Copier la commande free -h" title="Copier">⧉</button>
-                            </span>
-                        </td>
-                        <td>Affiche la quantité de mémoire vive (RAM) utilisée et disponible.</td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <span class="command">
-                                <code>sudo dmidecode -t memory</code>
-                                <button class="copy-btn" type="button" data-copy="sudo dmidecode -t memory" aria-label="Copier la commande sudo dmidecode -t memory" title="Copier">⧉</button>
-                            </span>
-                        </td>
-                        <td>Affiche des informations détaillées sur la mémoire installée.</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
+        <div class="hero-inner">
+            <div class="hero-content">
+                <span class="tag"><span class="dot"></span>Rapport de stage · 3ème</span>
 
-    <h3 class="reveal">Caractéristiques techniques de l'ordinateur</h3>
+                <h1 id="titre-accueil">Mon stage de découverte <span>à l'EAE</span></h1>
 
-    <p class="reveal">
-        Grâce à ces commandes, nous avons pu identifier
-        les caractéristiques suivantes :
-    </p>
+                <p>
+                    Deux jours d'immersion dans le monde de l'informatique,
+                    à la découverte du matériel, des systèmes Linux
+                    et des outils utilisés par les développeurs.
+                </p>
 
-    <div class="cards reveal">
-
-        <div class="card tilt">
-            <div class="card-icon" aria-hidden="true">⚙️</div>
-            <h3>Processeur (CPU)</h3>
-            <p>Intel Core i7-9750H</p>
-
-            <div class="specs">
-                <div class="spec">
-                    <small>Génération</small>
-                    <strong data-counter="9" data-suffix="ème">9ème</strong>
+                <div class="hero-actions">
+                    <a href="#presentation" class="button">
+                        Découvrir mon expérience <span aria-hidden="true">↓</span>
+                    </a>
+                    <a href="bilan.html" class="button button-ghost">
+                        Lire le bilan <span aria-hidden="true">→</span>
+                    </a>
                 </div>
-                <div class="spec">
-                    <small>Architecture</small>
-                    <strong data-counter="64" data-suffix=" bits">64 bits</strong>
-                </div>
-                <div class="spec">
-                    <small>Cœurs physiques</small>
-                    <strong data-counter="6">6</strong>
-                </div>
-                <div class="spec">
-                    <small>Threads</small>
-                    <strong data-counter="12">12</strong>
-                </div>
-                <div class="spec">
-                    <small>Fréquence moyenne</small>
-                    <strong data-counter="2.6" data-decimals="2" data-suffix=" GHz">2,60 GHz</strong>
+            </div>
+
+            <div class="hero-terminal">
+                <div class="terminal">
+                    <div class="terminal-bar" aria-hidden="true">
+                        <span class="terminal-dot red"></span>
+                        <span class="terminal-dot yellow"></span>
+                        <span class="terminal-dot green"></span>
+                        <span class="terminal-title">~/stage-eae</span>
+                    </div>
+                    <pre class="terminal-body" aria-hidden="true"><code><span class="t-prompt">$</span> <span class="t-cmd">cd ~/stage-eae</span>
+<span class="t-prompt">$</span> <span class="t-cmd">ls</span>
+<span class="t-val">index.html   jour1.html   jour2.html</span>
+<span class="t-val">technologies.html   bilan.html</span>
+<span class="t-prompt">$</span> <span class="t-cmd">cat objectif.txt</span>
+<span class="t-val">Découvrir l'informatique, du matériel</span>
+<span class="t-val">au développement assisté par IA.</span></code></pre>
                 </div>
             </div>
         </div>
 
-        <div class="card tilt">
-            <div class="card-icon" aria-hidden="true">🧠</div>
-            <h3>Mémoire vive (RAM)</h3>
-            <p>Capacité de mémoire installée</p>
+        <a href="#presentation" class="scroll-indicator" aria-label="Défiler vers le contenu"></a>
+    </section>
 
-            <div class="specs">
-                <div class="spec">
-                    <small>Capacité totale</small>
-                    <strong data-counter="16" data-suffix=" Go">16 Go</strong>
-                </div>
-            </div>
-        </div>
+    <!-- PRESENTATION -->
+    <section class="container" id="presentation">
+        <span class="section-label reveal">Introduction</span>
+        <h2 class="reveal" data-delay=".05s">Présentation du stage</h2>
 
-    </div>
-
-</section>
-
-<hr>
-
-<!-- OUTILS -->
-<section class="container" id="outils">
-
-    <span class="section-label reveal">Développement informatique</span>
-    <h2 class="reveal" data-delay=".05s">02. Découverte des outils de développement</h2>
-
-    <p class="reveal" data-delay=".1s">
-        Au cours de cette demi-journée, j'ai également découvert
-        plusieurs outils utilisés dans le domaine du développement informatique.
-    </p>
-
-    <div class="cards reveal">
-
-        <div class="card tilt">
-            <div class="card-icon" aria-hidden="true">💻</div>
-            <h3>Visual Studio Code</h3>
-
-            <p>
-                Découverte de <strong>Visual Studio Code</strong>,
-                un environnement de développement permettant notamment :
-            </p>
-
-            <ul>
-                <li>D'écrire et de modifier du code.</li>
-                <li>D'organiser les fichiers d'un projet.</li>
-                <li>D'utiliser un terminal intégré.</li>
-                <li>De travailler sur différents langages de programmation.</li>
-            </ul>
-        </div>
-
-        <div class="card tilt">
-            <div class="card-icon" aria-hidden="true">🐙</div>
-            <h3>GitHub</h3>
-
-            <p>
-                Découverte de <strong>GitHub</strong>, une plateforme permettant
-                d'héberger des projets informatiques et de travailler avec Git
-                pour gérer les différentes versions du code.
-            </p>
-        </div>
-
-    </div>
-
-    <div class="conclusion reveal">
-        <span class="section-label">Bilan de la demi-journée</span>
-        <h3>Ce que j'ai appris</h3>
-
-        <p>
-            Cette première demi-journée m'a permis de découvrir
-            l'architecture matérielle d'un ordinateur ainsi que les premiers
-            outils utilisés par les développeurs informatiques.
-            J'ai également appris à utiliser des commandes Linux
-            pour obtenir des informations techniques sur une machine.
+        <p class="reveal" data-delay=".1s">
+            Ce dépôt a pour objectif de présenter les activités réalisées
+            et les connaissances acquises durant mes deux jours de stage à l'EAE.
+            Cette expérience m'a permis de découvrir différents aspects
+            du domaine informatique et de mieux comprendre le fonctionnement
+            des outils utilisés au quotidien par les professionnels.
         </p>
-    </div>
 
-</section>
+        <div class="toc-grid">
+            <a class="toc-card reveal" href="jour1.html">
+                <span class="toc-num">01</span>
+                <h3>Jour 1</h3>
+                <p>Architecture d'un ordinateur, processeur, mémoire et commandes Linux.</p>
+            </a>
 
-<!-- FOOTER -->
-<footer>
+            <a class="toc-card reveal" data-delay=".08s" href="jour2.html">
+                <span class="toc-num">02</span>
+                <h3>Jour 2</h3>
+                <p>Développement du site et découverte d'OpenCode, des modèles et des agents d'IA.</p>
+            </a>
+
+            <a class="toc-card reveal" data-delay=".16s" href="technologies.html">
+                <span class="toc-num">03</span>
+                <h3>Technologies</h3>
+                <p>Linux, Bash, VS Code, GitHub, HTML, CSS, JavaScript et OpenCode.</p>
+            </a>
+
+            <a class="toc-card reveal" data-delay=".24s" href="bilan.html">
+                <span class="toc-num">04</span>
+                <h3>Bilan</h3>
+                <p>Les compétences et connaissances découvertes pendant le stage.</p>
+            </a>
+        </div>
+    </section>
+
+</main>
+
+<!-- PIED DE PAGE -->
+<footer class="site-footer">
+    <p class="footer-brand">STAGE<span>.EAE</span></p>
     <p>Rapport de stage de 3ème · EAE</p>
     <p>Découverte du monde de l'informatique</p>
+
+    <nav class="footer-links" aria-label="Navigation de pied de page">
+        <a href="index.html">Accueil</a>
+        <a href="jour1.html">Jour 1</a>
+        <a href="jour2.html">Jour 2</a>
+        <a href="technologies.html">Technologies</a>
+        <a href="bilan.html">Bilan</a>
+    </nav>
 </footer>
 
 <button class="back-to-top" id="back-to-top" type="button" aria-label="Retour en haut" title="Retour en haut">↑</button>

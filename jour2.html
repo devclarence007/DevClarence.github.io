@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jour 2 – Développement web et IA avec OpenCode | Stage EAE</title>
+<meta name="description" content="Deuxième journée de stage : développement du site avec Visual Studio Code, découverte d'OpenCode, des modèles d'IA et des agents, dont Big Pickle et SubQ Savant.">
+<meta property="og:title" content="Jour 2 – Développement web et IA avec OpenCode">
+<meta property="og:description" content="Découverte du développement assisté par intelligence artificielle et distinction entre modèles, agents et rôles dans OpenCode.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fr_FR">
+<meta name="theme-color" content="#080D18" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F4F8FC" media="(prefers-color-scheme: light)">
+
+<script src="theme-init.js"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="Untitled.png">
+</head>
+
+<body>
+
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+
+<div class="progress-track" aria-hidden="true">
+    <span class="progress-bar" id="progress"></span>
+</div>
+
+<header class="site-header">
+    <nav class="nav" aria-label="Navigation principale">
+        <a class="logo" href="index.html">STAGE<span>.EAE</span></a>
+
+        <div class="nav-links" id="nav-links">
+            <a href="index.html">Accueil</a>
+            <a href="jour1.html">Jour 1</a>
+            <a href="jour2.html" class="active" aria-current="page">Jour 2</a>
+            <a href="technologies.html">Technologies</a>
+            <a href="bilan.html">Bilan</a>
+        </div>
+
+        <div class="nav-actions">
+            <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Passer au thème clair" title="Passer au thème clair">
+                <span class="icon-sun" aria-hidden="true">☀️</span>
+                <span class="icon-moon" aria-hidden="true">🌙</span>
+            </button>
+
+            <button class="burger" id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-links">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+</header>
+
+<main id="contenu">
+
+    <section class="page-hero" aria-labelledby="titre-page">
+        <div class="container">
+            <nav class="breadcrumb" aria-label="Fil d'Ariane">
+                <a href="index.html">Accueil</a>
+                <span aria-hidden="true">/</span>
+                <span>Jour 2</span>
+            </nav>
+            <span class="section-label">Deuxième journée</span>
+            <h1 id="titre-page">Développement web et découverte de l'IA</h1>
+            <p>
+                Poursuite du développement du site avec Visual Studio Code,
+                découverte d'OpenCode et des agents d'intelligence artificielle.
+            </p>
+        </div>
+    </section>
+
+    <!-- DEVELOPPEMENT DU SITE -->
+    <section class="container">
+        <span class="section-label">01 · Développement</span>
+        <h2>Développer le site avec Visual Studio Code</h2>
+
+        <p>
+            Durant cette deuxième journée, j'ai continué à développer mon site web
+            avec <strong>Visual Studio Code</strong> : écrire le HTML et le CSS,
+            organiser les fichiers du projet et vérifier le résultat dans le navigateur.
+        </p>
+
+        <div class="note">
+            <span class="note-icon" aria-hidden="true">//</span>
+            <p>
+                <strong>Repère :</strong> le site est hébergé sur GitHub Pages.
+                Il est donc entièrement statique : aucun serveur n'exécute de code,
+                et les scripts Bash du projet servent uniquement d'outils/documentation,
+                ils ne s'exécutent pas dans le navigateur.
+            </p>
+        </div>
+    </section>
+
+    <!-- OPENCODE -->
+    <section class="container">
+        <span class="section-label">02 · Outil</span>
+        <h2>Découverte d'OpenCode</h2>
+
+        <p>
+            J'ai découvert <strong>OpenCode</strong>, un outil permettant d'utiliser
+            des agents d'intelligence artificielle pour assister le développement informatique.
+        </p>
+
+        <p>
+            D'après sa documentation, OpenCode est un <em>coding agent</em> open source,
+            disponible en interface terminal, en application de bureau et en interface web.
+            Il peut se connecter à différents fournisseurs de modèles de langage (LLM)
+            et propose des agents aux rôles et aux permissions distincts.
+        </p>
+
+        <h3>Modèle, agent et tâche : trois notions différentes</h3>
+
+        <div class="flow">
+            <div class="flow-step">
+                <span class="flow-index">01</span>
+                <h4>Modèle</h4>
+                <p>Le LLM qui produit le raisonnement et le texte. Exemples : Big Pickle, SubQ Savant.</p>
+            </div>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <div class="flow-step">
+                <span class="flow-index">02</span>
+                <h4>Agent</h4>
+                <p>Le profil OpenCode : consigne système, outils, permissions et mode. Exemples : Build, Plan, Explore.</p>
+            </div>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <div class="flow-step">
+                <span class="flow-index">03</span>
+                <h4>Tâche</h4>
+                <p>Le travail réalisé dans le projet : lire, modifier, vérifier ou expliquer du code.</p>
+            </div>
+        </div>
+
+        <div class="columns">
+            <div class="panel">
+                <h3><span class="pill">Modèle</span></h3>
+                <p>
+                    Un modèle d'intelligence artificielle est un programme entraîné
+                    à traiter du texte et à produire des réponses. Dans OpenCode,
+                    c'est la « matière première » du raisonnement.
+                </p>
+            </div>
+            <div class="panel">
+                <h3><span class="pill">Agent</span></h3>
+                <p>
+                    Un agent est un profil nommé qui combine une invite système,
+                    un modèle préféré, des permissions et des outils. Un agent
+                    <em>primaire</em> mène la conversation ; un <em>sous-agent</em>
+                    travaille dans une session enfant lancée par l'agent principal.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- AGENTS INTEGRES -->
+    <section class="container">
+        <span class="section-label">03 · Agents</span>
+        <h2>Les agents intégrés d'OpenCode</h2>
+
+        <p>
+            La documentation d'OpenCode décrit plusieurs agents visibles,
+            chacun avec un rôle spécifique :
+        </p>
+
+        <div class="table-wrapper">
+            <table>
+                <caption>Agents intégrés d'OpenCode et leurs rôles (documentation officielle)</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Agent</th>
+                        <th scope="col">Mode</th>
+                        <th scope="col">Rôle</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>build</code></td>
+                        <td>primaire</td>
+                        <td>Agent de développement par défaut, pour modifier le projet et exécuter des outils.</td>
+                    </tr>
+                    <tr>
+                        <td><code>plan</code></td>
+                        <td>primaire</td>
+                        <td>Explore et planifie sans modifier les fichiers normaux du projet.</td>
+                    </tr>
+                    <tr>
+                        <td><code>general</code></td>
+                        <td>sous-agent</td>
+                        <td>Recherche et tâches multi-étapes, sans lancer lui-même d'autres sous-agents.</td>
+                    </tr>
+                    <tr>
+                        <td><code>explore</code></td>
+                        <td>sous-agent</td>
+                        <td>Recherche et lit du code ou des sources sans modifier de fichiers.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="note">
+            <span class="note-icon" aria-hidden="true">//</span>
+            <p>
+                <strong>À retenir :</strong> un agent n'est pas un modèle.
+                L'agent définit <em>comment</em> travailler (rôle, outils, permissions),
+                le modèle fournit la capacité de raisonnement.
+            </p>
+        </div>
+    </section>
+
+    <!-- MODELES -->
+    <section class="container">
+        <span class="section-label">04 · Modèles</span>
+        <h2>Big Pickle et SubQ Savant : deux modèles</h2>
+
+        <p>
+            Dans la configuration disponible, les noms <strong>Big Pickle</strong> et
+            <strong>SubQ Savant</strong> désignent deux modèles d'IA proposés par le
+            fournisseur <code>opencode</code>. Ce ne sont pas des agents : un agent
+            OpenCode peut les utiliser, mais ils ne définissent ni un rôle ni des permissions.
+        </p>
+
+        <div class="model-grid">
+            <article class="model-card">
+                <span class="model-badge">opencode</span>
+                <h3>Big Pickle</h3>
+                <code class="model-id">opencode/big-pickle</code>
+
+                <ul class="model-specs">
+                    <li>Entrées : texte</li>
+                    <li>Contexte : 200 000 tokens (dont 160 000 en entrée)</li>
+                    <li>Sortie maximale : 32 000 tokens</li>
+                    <li>Coût : gratuit</li>
+                    <li>Outils et raisonnement : pris en charge</li>
+                </ul>
+            </article>
+
+            <article class="model-card">
+                <span class="model-badge">opencode</span>
+                <h3>SubQ Savant 1.4 Free</h3>
+                <code class="model-id">opencode/subq-savant-1.4-free</code>
+
+                <ul class="model-specs">
+                    <li>Entrées : texte, images et PDF</li>
+                    <li>Contexte : 4 194 304 tokens</li>
+                    <li>Sortie maximale : 4 194 304 tokens</li>
+                    <li>Coût : gratuit</li>
+                    <li>Outils et raisonnement : pris en charge</li>
+                </ul>
+            </article>
+        </div>
+
+        <div class="columns">
+            <div class="panel">
+                <h3>Points communs</h3>
+                <ul class="check-list">
+                    <li>Tous deux sont accessibles dans OpenCode.</li>
+                    <li>Tous deux sont gratuits selon le catalogue.</li>
+                    <li>Tous deux prennent en charge les appels d'outils et le raisonnement.</li>
+                </ul>
+            </div>
+            <div class="panel">
+                <h3>Différences documentées</h3>
+                <ul class="check-list">
+                    <li>Big Pickle n'accepte que du texte, SubQ Savant accepte aussi images et PDF.</li>
+                    <li>SubQ Savant annonce une fenêtre de contexte beaucoup plus grande.</li>
+                    <li>Les caractéristiques peuvent orienter le choix du modèle, sans garantir un meilleur résultat.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="note">
+            <span class="note-icon" aria-hidden="true">!</span>
+            <p>
+                <strong>Source :</strong> catalogue <code>models.dev</code> consulté le 18 décembre 2026,
+                et commande <code>opencode models</code>. Les modèles et leurs caractéristiques peuvent évoluer.
+            </p>
+        </div>
+    </section>
+
+    <!-- MULTI-AGENTS -->
+    <section class="container">
+        <span class="section-label">05 · Méthode</span>
+        <h2>Pourquoi travailler avec plusieurs agents ?</h2>
+
+        <p>
+            OpenCode permet de combiner plusieurs agents et plusieurs modèles
+            dans un même projet. Chacun peut alors se concentrer sur un aspect
+            différent du travail.
+        </p>
+
+        <div class="columns">
+            <div class="panel">
+                <h3>Avantages</h3>
+                <ul class="check-list">
+                    <li>Séparer les rôles : explorer, planifier, coder, relire.</li>
+                    <li>Repartir d'un contexte frais pour un sous-agent.</li>
+                    <li>Limiter les permissions, par exemple en lecture seule.</li>
+                    <li>Lancer plusieurs recherches en parallèle.</li>
+                    <li>Choisir un modèle adapté à chaque tâche.</li>
+                </ul>
+            </div>
+            <div class="panel">
+                <h3>Limites</h3>
+                <ul class="check-list cross">
+                    <li>Coordination et temps supplémentaires.</li>
+                    <li>Un sous-agent ne connaît que ce qu'on lui transmet.</li>
+                    <li>Les résultats doivent être relus et vérifiés.</li>
+                    <li>Chaque appel peut augmenter la latence.</li>
+                    <li>Un modèle peut se tromper ou halluciner.</li>
+                </ul>
+            </div>
+        </div>
+
+        <p>
+            Cette organisation illustre ce que l'on appelle le
+            <strong>développement assisté par intelligence artificielle</strong> :
+            l'IA propose, mais le développeur garde la responsabilité de comprendre,
+            de tester et de valider le code.
+        </p>
+    </section>
+
+    <!-- BILAN -->
+    <section class="container">
+        <div class="conclusion reveal">
+            <span class="section-label">Bilan de la journée</span>
+            <h3>Ce que j'ai découvert</h3>
+
+            <p>
+                Cette deuxième journée a porté sur la poursuite du développement
+                du site et sur la découverte du développement assisté par IA.
+                J'ai appris qu'OpenCode organise le travail autour d'agents,
+                que ces agents peuvent utiliser différents modèles, et que
+                des sous-agents peuvent se spécialiser dans une tâche précise.
+            </p>
+        </div>
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <p class="footer-brand">STAGE<span>.EAE</span></p>
+    <p>Rapport de stage de 3ème · EAE</p>
+    <p>Découverte du monde de l'informatique</p>
+
+    <nav class="footer-links" aria-label="Navigation de pied de page">
+        <a href="index.html">Accueil</a>
+        <a href="jour1.html">Jour 1</a>
+        <a href="jour2.html">Jour 2</a>
+        <a href="technologies.html">Technologies</a>
+        <a href="bilan.html">Bilan</a>
+    </nav>
+</footer>
+
+<button class="back-to-top" id="back-to-top" type="button" aria-label="Retour en haut" title="Retour en haut">↑</button>
+
+<script src="main.js" defer></script>
+
+</body>
+</html>

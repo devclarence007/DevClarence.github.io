@@ -1,4 +1,5 @@
-/* Interactions du rapport de stage : thème, navigation, animations légères. */
+/* Interactions communes à toutes les pages : thème, menu mobile, progression,
+   retour en haut, apparitions au défilement, compteurs, copie et inclinaison. */
 
 (() => {
     'use strict';
@@ -58,12 +59,14 @@
         });
     }
 
-    /* ---------- Progression, lien actif, retour en haut ---------- */
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') closeMenu();
+    });
+
+    /* ---------- Progression de lecture & retour en haut ---------- */
 
     const progress = document.getElementById('progress');
     const backToTop = document.getElementById('back-to-top');
-    const sections = Array.from(document.querySelectorAll('section[id]'));
-    const navAnchors = Array.from(document.querySelectorAll('.nav-links a'));
     let ticking = false;
 
     const onScroll = () => {
@@ -77,16 +80,6 @@
         if (backToTop) {
             backToTop.classList.toggle('visible', scrollTop > 480);
         }
-
-        const position = scrollTop + 140;
-        let currentId = '';
-        for (const section of sections) {
-            if (section.offsetTop <= position) currentId = section.id;
-        }
-
-        navAnchors.forEach((anchor) => {
-            anchor.classList.toggle('active', anchor.getAttribute('href') === `#${currentId}`);
-        });
 
         ticking = false;
     };
@@ -106,7 +99,7 @@
         });
     }
 
-    /* ---------- Apparition au scroll ---------- */
+    /* ---------- Apparition au défilement ---------- */
 
     const revealItems = document.querySelectorAll('.reveal');
 
