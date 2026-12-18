@@ -51,7 +51,7 @@ Exécution :
 synthese.cmd
 ```
 
-Options disponibles : `-h` / `--help`, `-V` / `--version`, `--raw`, `--no-sudo` (accepté pour parité CLI).
+Options XXX disponibles : `-h` / `--help`, `-V` / `--version`, `--raw`, `--no-sudo` (accepté pour parité CLI).
 
 Sous Linux, l'équivalent est le script Bash `scripts/synthese.sh` (mêmes options).
 
