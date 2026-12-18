@@ -1,10 +1,25 @@
-
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mon stage à l'EAE</title>
+<meta name="description" content="Rapport de stage de 3ème à l'EAE : découverte de l'architecture d'un ordinateur, des commandes Linux et des outils de développement.">
+<meta property="og:title" content="Mon stage à l'EAE">
+<meta property="og:description" content="Deux jours d'immersion dans le monde de l'informatique : matériel, Linux et outils de développement.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+
+<!-- Applique le thème choisi avant le rendu pour éviter un flash de couleur -->
+<script>
+    (function () {
+        try {
+            var stored = localStorage.getItem('theme');
+            var prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+            document.documentElement.setAttribute('data-theme', stored || (prefersLight ? 'light' : 'dark'));
+        } catch (error) { /* thème sombre par défaut */ }
+    })();
+</script>
 
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
@@ -13,39 +28,66 @@
 
 <body>
 
+<!-- Barre de progression de lecture -->
+<div class="progress-track" aria-hidden="true">
+    <span class="progress-bar" id="progress"></span>
+</div>
+
 <!-- NAVIGATION -->
 <nav>
-    <div class="logo">STAGE<span>.EAE</span></div>
-    <div>
+    <a class="logo" href="#">STAGE<span>.EAE</span></a>
+
+    <div class="nav-links" id="nav-links">
         <a href="#presentation">Présentation</a>
         <a href="#jour1">Jour 1</a>
         <a href="#outils">Outils</a>
+    </div>
+
+    <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Passer au thème clair" title="Passer au thème clair">
+            <span class="icon-sun" aria-hidden="true">☀️</span>
+            <span class="icon-moon" aria-hidden="true">🌙</span>
+        </button>
+
+        <button class="burger" id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-links">
+            <span></span><span></span><span></span>
+        </button>
     </div>
 </nav>
 
 <!-- ACCUEIL -->
 <header class="hero">
-    <span class="tag">Rapport de stage · 3ème</span>
+    <div class="hero-bg" aria-hidden="true">
+        <div class="hero-grid"></div>
+        <div class="glow glow-1"></div>
+        <div class="glow glow-2"></div>
+    </div>
 
-    <h1>Mon stage de découverte <span>à l'EAE</span></h1>
+    <div class="hero-content">
+        <span class="tag"><span class="dot"></span>Rapport de stage · 3ème</span>
 
-    <p>
-        Deux jours d'immersion dans le monde de l'informatique,
-        à la découverte du matériel, des systèmes Linux
-        et des outils utilisés par les développeurs.
-    </p>
+        <h1>Mon stage de découverte <span>à l'EAE</span></h1>
 
-    <a href="#presentation" class="hero-button">
-        Découvrir mon expérience ↓
-    </a>
+        <p>
+            Deux jours d'immersion dans le monde de l'informatique,
+            à la découverte du matériel, des systèmes Linux
+            et des outils utilisés par les développeurs.
+        </p>
+
+        <a href="#presentation" class="hero-button">
+            Découvrir mon expérience <span class="arrow" aria-hidden="true">↓</span>
+        </a>
+    </div>
+
+    <a href="#presentation" class="scroll-indicator" aria-label="Défiler vers le contenu"></a>
 </header>
 
 <!-- PRESENTATION -->
 <section class="container" id="presentation">
-    <span class="section-label">Introduction</span>
-    <h2>Présentation du stage</h2>
+    <span class="section-label reveal">Introduction</span>
+    <h2 class="reveal" data-delay=".05s">Présentation du stage</h2>
 
-    <p>
+    <p class="reveal" data-delay=".1s">
         Ce dépôt a pour objectif de présenter les activités réalisées
         et les connaissances acquises durant mes deux jours de stage à l'EAE.
         Cette expérience m'a permis de découvrir différents aspects
@@ -59,99 +101,126 @@
 <!-- JOUR 1 -->
 <section class="container" id="jour1">
 
-    <span class="section-label">Première journée</span>
-    <h2>Jour 1 – Découverte de l'informatique</h2>
+    <span class="section-label reveal">Première journée</span>
+    <h2 class="reveal" data-delay=".05s">Jour 1 – Découverte de l'informatique</h2>
 
-    <p>
+    <p class="reveal" data-delay=".1s">
         Cette première journée était consacrée à la découverte
         de l'architecture d'un ordinateur et des outils informatiques.
     </p>
 
-    <h2>01. Architecture d'un ordinateur</h2>
+    <h2 class="reveal">01. Architecture d'un ordinateur</h2>
 
-    <p>
+    <p class="reveal">
         Durant cette première demi-journée, j'ai découvert les principaux
         composants matériels d'un ordinateur ainsi que les caractéristiques
         techniques qui permettent de décrire ses performances.
     </p>
 
-    <h3>Découverte des commandes Linux</h3>
+    <h3 class="reveal">Découverte des commandes Linux</h3>
 
-    <p>
+    <p class="reveal">
         Nous avons utilisé plusieurs commandes dans le terminal Linux
         afin d'obtenir des informations sur l'ordinateur :
     </p>
 
-    <div class="table-wrapper">
-        <table>
-            <thead>
-                <tr>
-                    <th>COMMANDE</th>
-                    <th>DESCRIPTION</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><code>lscpu</code></td>
-                    <td>Affiche les informations sur le processeur (CPU).</td>
-                </tr>
-                <tr>
-                    <td><code>free -h</code></td>
-                    <td>Affiche la quantité de mémoire vive (RAM) utilisée et disponible.</td>
-                </tr>
-                <tr>
-                    <td><code>sudo dmidecode -t memory</code></td>
-                    <td>Affiche des informations détaillées sur la mémoire installée.</td>
-                </tr>
-            </tbody>
-        </table>
+    <div class="terminal reveal">
+        <div class="terminal-bar" aria-hidden="true">
+            <span class="terminal-dot red"></span>
+            <span class="terminal-dot yellow"></span>
+            <span class="terminal-dot green"></span>
+            <span class="terminal-title">terminal — bash</span>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">COMMANDE</th>
+                        <th scope="col">DESCRIPTION</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <span class="command">
+                                <code>lscpu</code>
+                                <button class="copy-btn" type="button" data-copy="lscpu" aria-label="Copier la commande lscpu" title="Copier">⧉</button>
+                            </span>
+                        </td>
+                        <td>Affiche les informations sur le processeur (CPU).</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span class="command">
+                                <code>free -h</code>
+                                <button class="copy-btn" type="button" data-copy="free -h" aria-label="Copier la commande free -h" title="Copier">⧉</button>
+                            </span>
+                        </td>
+                        <td>Affiche la quantité de mémoire vive (RAM) utilisée et disponible.</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span class="command">
+                                <code>sudo dmidecode -t memory</code>
+                                <button class="copy-btn" type="button" data-copy="sudo dmidecode -t memory" aria-label="Copier la commande sudo dmidecode -t memory" title="Copier">⧉</button>
+                            </span>
+                        </td>
+                        <td>Affiche des informations détaillées sur la mémoire installée.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
     </div>
 
-    <h3>Caractéristiques techniques de l'ordinateur</h3>
+    <h3 class="reveal">Caractéristiques techniques de l'ordinateur</h3>
 
-    <p>
+    <p class="reveal">
         Grâce à ces commandes, nous avons pu identifier
         les caractéristiques suivantes :
     </p>
 
-    <div class="cards">
+    <div class="cards reveal">
 
-        <div class="card">
-            <div class="card-icon">⚙️</div>
+        <div class="card tilt">
+            <div class="card-icon" aria-hidden="true">⚙️</div>
             <h3>Processeur (CPU)</h3>
             <p>Intel Core i7-9750H</p>
 
             <div class="specs">
                 <div class="spec">
                     <small>Génération</small>
-                    <strong>9ème</strong>
+                    <strong data-counter="9" data-suffix="ème">9ème</strong>
                 </div>
                 <div class="spec">
                     <small>Architecture</small>
-                    <strong>64 bits</strong>
+                    <strong data-counter="64" data-suffix=" bits">64 bits</strong>
                 </div>
                 <div class="spec">
                     <small>Cœurs physiques</small>
-                    <strong>6</strong>
+                    <strong data-counter="6">6</strong>
                 </div>
                 <div class="spec">
                     <small>Threads</small>
-                    <strong>12</strong>
+                    <strong data-counter="12">12</strong>
                 </div>
                 <div class="spec">
                     <small>Fréquence moyenne</small>
-                    <strong>2,60 GHz</strong>
+                    <strong data-counter="2.6" data-decimals="2" data-suffix=" GHz">2,60 GHz</strong>
                 </div>
             </div>
         </div>
 
-        <div class="card">
-            <div class="card-icon">🧠</div>
+        <div class="card tilt">
+            <div class="card-icon" aria-hidden="true">🧠</div>
             <h3>Mémoire vive (RAM)</h3>
             <p>Capacité de mémoire installée</p>
-            <div class="spec">
-                <small>Capacité totale</small>
-                <strong>16 Go</strong>
+
+            <div class="specs">
+                <div class="spec">
+                    <small>Capacité totale</small>
+                    <strong data-counter="16" data-suffix=" Go">16 Go</strong>
+                </div>
             </div>
         </div>
 
@@ -164,18 +233,18 @@
 <!-- OUTILS -->
 <section class="container" id="outils">
 
-    <span class="section-label">Développement informatique</span>
-    <h2>02. Découverte des outils de développement</h2>
+    <span class="section-label reveal">Développement informatique</span>
+    <h2 class="reveal" data-delay=".05s">02. Découverte des outils de développement</h2>
 
-    <p>
+    <p class="reveal" data-delay=".1s">
         Au cours de cette demi-journée, j'ai également découvert
         plusieurs outils utilisés dans le domaine du développement informatique.
     </p>
 
-    <div class="cards">
+    <div class="cards reveal">
 
-        <div class="card">
-            <div class="card-icon">💻</div>
+        <div class="card tilt">
+            <div class="card-icon" aria-hidden="true">💻</div>
             <h3>Visual Studio Code</h3>
 
             <p>
@@ -191,8 +260,8 @@
             </ul>
         </div>
 
-        <div class="card">
-            <div class="card-icon">🐙</div>
+        <div class="card tilt">
+            <div class="card-icon" aria-hidden="true">🐙</div>
             <h3>GitHub</h3>
 
             <p>
@@ -204,7 +273,7 @@
 
     </div>
 
-    <div class="conclusion">
+    <div class="conclusion reveal">
         <span class="section-label">Bilan de la demi-journée</span>
         <h3>Ce que j'ai appris</h3>
 
@@ -224,6 +293,10 @@
     <p>Rapport de stage de 3ème · EAE</p>
     <p>Découverte du monde de l'informatique</p>
 </footer>
+
+<button class="back-to-top" id="back-to-top" type="button" aria-label="Retour en haut" title="Retour en haut">↑</button>
+
+<script src="main.js" defer></script>
 
 </body>
 </html>
